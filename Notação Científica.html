@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestre da Notação - @experimentajoao|Soluções em Ensino de Física</title>
+    <style>
+        /* --- TEMA PREMIUM DARK --- */
+        :root {
+            --bg-body: #0f172a;       /* Slate 900 */
+            --bg-card: #1e293b;       /* Slate 800 */
+            --bg-input: #334155;      /* Slate 700 */
+            --primary: #38bdf8;       /* Sky 400 */
+            --success: #4ade80;       /* Green 400 */
+            --danger: #f87171;        /* Red 400 */
+            --warning: #fbbf24;       /* Amber 400 */
+            --text-main: #f1f5f9;     /* Slate 100 */
+            --text-muted: #94a3b8;    /* Slate 400 */
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* --- HEADER PREMIUM --- */
+        header {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        /* TOGGLE SWITCH NO HEADER */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .switch-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--bg-input);
+            transition: .3s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* --- STAGE --- */
+        .stage {
+            width: 100%;
+            max-width: 550px;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        /* GHOST VALUE */
+        .ghost-badge {
+            align-self: center;
+            background: rgba(255,255,255,0.05);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- DISPLAY CARD --- */
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        /* Bordas de Estado */
+        .status-ok { border-color: var(--success); box-shadow: 0 0 30px rgba(74, 222, 128, 0.1); }
+        .status-warn { border-color: var(--warning); }
+
+        /* Ícone de Escala */
+        .scale-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: bounceIn 0.5s;
+        }
+        .scale-label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            margin-bottom: 2rem;
+        }
+        @keyframes bounceIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+
+        /* Dica Flutuante */
+        .tip-box {
+            min-height: 1.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        /* Math Display Big */
+        .math-display {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .exp-val { color: var(--primary); font-weight: 900; position: relative; }
+        
+        .anim-up { color: var(--success); animation: floatUp 0.4s ease-out; }
+        .anim-down { color: var(--danger); animation: floatDown 0.4s ease-out; }
+
+        @keyframes floatUp { 0%{transform:translateY(0)} 50%{transform:translateY(-8px)} 100%{transform:translateY(0)} }
+        @keyframes floatDown { 0%{transform:translateY(0)} 50%{transform:translateY(8px)} 100%{transform:translateY(0)} }
+
+        /* Barra Termômetro */
+        .thermometer {
+            height: 4px;
+            background: #334155;
+            margin: 2rem auto 0;
+            width: 70%;
+            position: relative;
+            border-radius: 4px;
+        }
+        .marker {
+            position: absolute; top: -4px; left: 50%;
+            width: 12px; height: 12px;
+            background: white; border-radius: 50%;
+            transform: translateX(-50%);
+            transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 10px white;
+        }
+
+        /* --- CONTROLS --- */
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-action {
+            background: var(--bg-card);
+            border: 2px solid #334155;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .btn-action:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .btn-action:active { transform: translateY(0); }
+
+        .icon-lg { font-size: 1.8rem; margin-bottom: 5px; }
+        .txt-sm { font-size: 0.8rem; color: var(--text-muted); }
+        .txt-highlight { font-weight: bold; }
+
+        /* --- TEACHER PANEL --- */
+        .teacher-panel {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .panel-title { font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 1px; }
+        
+        .input-wrapper { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+        .input-num { background: var(--bg-body); border: 1px solid var(--bg-input); padding: 0.8rem; border-radius: 0.5rem; color: white; text-align: center; font-size: 1rem; width: 140px; }
+        .btn-go { background: var(--primary); color: var(--bg-body); border: none; padding: 0 1.5rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; }
+
+        .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .chip { background: var(--bg-input); border: none; padding: 6px 12px; border-radius: 20px; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .chip:hover { background: var(--primary); color: var(--bg-body); }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .math-display { font-size: 1.8rem; }
+            .scale-icon { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="brand">@experimentajoao | Soluções em Ensino de Física</a>
+    
+    <div class="toggle-wrapper">
+        <span class="switch-label">Dicas Visuais</span>
+        <label class="switch">
+            <input type="checkbox" id="hintsToggle" checked onchange="updateUI()">
+            <span class="slider"></span>
+        </label>
+    </div>
+</header>
+
+<div class="stage">
+    <div class="ghost-badge">
+        Original: <span id="ghostVal" style="font-family: monospace; color: white;">---</span>
+    </div>
+
+    <div class="card" id="mainCard">
+        <span id="scaleIcon" class="scale-icon">⚖️</span>
+        <span id="scaleLabel" class="scale-label">Escala Padrão</span>
+
+        <div class="tip-box" id="feedbackArea">Ajuste a vírgula...</div>
+
+        <div class="math-display">
+            <span id="coeff">---</span>
+            <span style="color: #64748b;">× 10</span>
+            <sup id="exp" class="exp-val">0</sup>
+        </div>
+
+        <div class="thermometer">
+            <div class="marker" id="marker"></div>
+        </div>
+    </div>
+
+    <div class="control-grid">
+        <button class="btn-action" onclick="shift(-1)">
+            <span class="icon-lg">⬅</span>
+            <span class="txt-sm">Vírgula Esquerda</span>
+            <span class="txt-sm txt-highlight" style="color: var(--success);">Expoente Sobe (+1)</span>
+        </button>
+
+        <button class="btn-action" onclick="shift(1)">
+            <span class="icon-lg">➡</span>
+            <span class="txt-sm">Vírgula Direita</span>
+            <span class="txt-sm txt-highlight" style="color: var(--danger);">Expoente Desce (-1)</span>
+        </button>
+    </div>
+</div>
+
+<div class="teacher-panel">
+    <div class="panel-title">Painel de Controle</div>
+    
+    <div class="input-wrapper">
+        <input type="number" id="customInput" class="input-num" placeholder="Digite número..." value="125000">
+        <button class="btn-go" onclick="loadManual()">Carregar</button>
+    </div>
+
+    <div class="presets">
+        <button class="chip" onclick="loadNum(300000)">⚡ Luz</button>
+        <button class="chip" onclick="loadNum(0.000005)">🩸 Célula</button>
+        <button class="chip" onclick="loadNum(602000000000000000000000)">🧪 Mol</button>
+        <button class="chip" onclick="loadNum(0.0000000001)">⚛️ Angstrom</button>
+        <button class="chip" onclick="randomChallenge()" style="color: var(--warning);">🎲 Desafio</button>
+    </div>
+</div>
+
+<script>
+    // ESTADO
+    let state = { coeff: 0, exp: 0, original: 0 };
+
+    window.onload = () => loadNum(125000);
+    document.addEventListener('keydown', (e) => {
+        if(e.key === "ArrowLeft") shift(-1);
+        if(e.key === "ArrowRight") shift(1);
+    });
+
+    // LÓGICA
+    function loadNum(val) {
+        state.original = parseFloat(val);
+        state.coeff = state.original;
+        state.exp = 0;
+        document.getElementById('customInput').value = val;
+        updateUI();
+    }
+
+    function loadManual() {
+        const val = document.getElementById('customInput').value;
+        if(val) loadNum(val);
+    }
+
+    function shift(dir) {
+        if (dir === -1) { state.coeff /= 10; state.exp += 1; }
+        else { state.coeff *= 10; state.exp -= 1; }
+        state.coeff = parseFloat(state.coeff.toPrecision(10)); // Limpa lixo binário
+        updateUI(dir);
+    }
+
+    function updateUI(lastDir = 0) {
+        // 1. Atualiza Textos
+        document.getElementById('ghostVal').innerText = state.original.toLocaleString('pt-BR');
+        
+        const coeffEl = document.getElementById('coeff');
+        const expEl = document.getElementById('exp');
+        
+        coeffEl.innerText = state.coeff.toLocaleString('pt-BR', { maximumFractionDigits: 10 });
+        expEl.innerText = state.exp;
+
+        // 2. Animação do Expoente
+        expEl.className = 'exp-val'; 
+        void expEl.offsetWidth; 
+        if(lastDir === -1) expEl.classList.add('anim-up');
+        if(lastDir === 1) expEl.classList.add('anim-down');
+
+        // 3. Validação e Feedback
+        const abs = Math.abs(state.coeff);
+        const isValid = abs >= 1 && abs < 10;
+        const showHints = document.getElementById('hintsToggle').checked;
+        const card = document.getElementById('mainCard');
+        const feedback = document.getElementById('feedbackArea');
+        const marker = document.getElementById('marker');
+
+        let msg = "";
+        let color = "";
+
+        // Lógica de "Acerto/Erro"
+        if (isValid) {
+            card.className = 'card status-ok';
+            msg = "✨ Perfeito! Notação Padrão.";
+            color = "var(--success)";
+            marker.style.left = "50%";
+        } else {
+            card.className = 'card status-warn';
+            if (abs >= 10) {
+                msg = "Número grande (>10). Mova p/ ESQUERDA.";
+                color = "var(--warning)";
+                marker.style.left = "85%";
+            } else if (abs < 1 && abs !== 0) {
+                msg = "Número pequeno (<1). Mova p/ DIREITA.";
+                color = "var(--warning)";
+                marker.style.left = "15%";
+            } else {
+                msg = "Zero é zero.";
+                marker.style.left = "50%";
+            }
+        }
+
+        // Exibir ou Ocultar Dicas
+        if (showHints) {
+            feedback.innerText = msg;
+            feedback.style.color = color;
+            feedback.style.opacity = '1';
+        } else {
+            feedback.style.opacity = '0'; // Mantém o layout fixo
+        }
+
+        updateIcons(state.exp);
+    }
+
+    function updateIcons(exp) {
+        const iconEl = document.getElementById('scaleIcon');
+        const labelEl = document.getElementById('scaleLabel');
+        
+        // Reset animação
+        iconEl.style.animation = 'none';
+        void iconEl.offsetWidth;
+        iconEl.style.animation = 'bounceIn 0.5s';
+
+        let data = { i: "⚖️", l: "Escala Padrão" };
+        if (exp <= -10) data = { i: "⚛️", l: "Subatômico" };
+        else if (exp <= -6) data = { i: "🧬", l: "Microscópico" };
+        else if (exp <= -3) data = { i: "🐜", l: "Milimétrico" };
+        else if (exp >= 9) data = { i: "🌌", l: "Galáctico" };
+        else if (exp >= 6) data = { i: "🌍", l: "Planetário" };
+        else if (exp >= 3) data = { i: "🏔️", l: "Geográfico" };
+        else if (exp > 0) data = { i: "🏗️", l: "Urbano" };
+
+        iconEl.innerText = data.i;
+        labelEl.innerText = data.l;
+    }
+
+    function randomChallenge() {
+        const isBig = Math.random() > 0.5;
+        let n = isBig ? Math.floor(Math.random()*1000000)+100 : parseFloat((Math.random()*0.1).toFixed(6));
+        loadNum(n);
+        const fb = document.getElementById('feedbackArea');
+        fb.innerText = "❓ Desafio Surpresa!";
+        fb.style.color = "var(--text-main)";
+        fb.style.opacity = "1";
+    }
+</script>
+
+</body>
+</html>
