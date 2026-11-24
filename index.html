@@ -1,447 +1,634 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mestre da Notação - @experimentajoao|Soluções em Ensino de Física</title>
-    <style>
-        /* --- TEMA PREMIUM DARK --- */
-        :root {
-            --bg-body: #0f172a;       /* Slate 900 */
-            --bg-card: #1e293b;       /* Slate 800 */
-            --bg-input: #334155;      /* Slate 700 */
-            --primary: #38bdf8;       /* Sky 400 */
-            --success: #4ade80;       /* Green 400 */
-            --danger: #f87171;        /* Red 400 */
-            --warning: #fbbf24;       /* Amber 400 */
-            --text-main: #f1f5f9;     /* Slate 100 */
-            --text-muted: #94a3b8;    /* Slate 400 */
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-            --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.15);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mestre da Notação Científica | Experimenta João</title>
+  <meta name="description" content="Simulador para aprender notação científica movendo a vírgula, com exemplos reais, desafio com correção e guia para o professor.">
+  <meta name="theme-color" content="#1f4d3f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --quadro: #1f4d3f; --quadro-escuro: #163a2f; --quadro-claro: #2e6b57;
+      --amarelo: #f7c51e; --amarelo-claro: #fff3c4; --amarelo-escuro: #8a6a00;
+      --papel: #fffaf0; --linha-caderno: #dfe8f3;
+      --texto: #1f2328; --texto-suave: #4a4f57; --borda: #e6dcc4; --branco: #fff;
+      --azul: #1d4ed8; --azul-claro: #e3ecff; --verde: #157f3b; --verde-claro: #e1f5e7;
+      --vermelho: #b42318; --vermelho-claro: #fde7e5;
+      --sombra: 0 6px 0 rgba(31,35,40,.08), 0 12px 28px rgba(31,35,40,.08);
+      --tam: 1.125rem;
+    }
+    html { font-size: 100%; }
+    body.tela-grande { --tam: 1.4rem; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: var(--tam); line-height: 1.6; color: var(--texto);
+      background-color: var(--papel);
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--linha-caderno) 35px, var(--linha-caderno) 36px);
+      min-height: 100vh;
+    }
+    :focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; border-radius: 8px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.1rem; }
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+    /* TOPO */
+    header.topo { background: var(--quadro); color: var(--branco); border-bottom: 6px solid var(--amarelo); }
+    .topo-inner { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding-top: .7rem; padding-bottom: .7rem; }
+    .titulo-app { display: flex; align-items: center; gap: .7rem; }
+    .titulo-app .icone { width: 46px; height: 46px; border-radius: 50%; background: var(--amarelo); color: var(--texto); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.05rem; flex-shrink: 0; }
+    .titulo-app h1 { font-size: 1.35em; font-weight: 900; line-height: 1.15; }
+    .titulo-app h1 span { font-family: 'Kalam', cursive; color: var(--amarelo); font-weight: 700; }
+    .titulo-app small { display: block; color: #d7e6df; font-size: .85em; font-weight: 700; }
+    .topo-acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .btn-topo { min-height: 44px; padding: .45rem .9rem; border-radius: 10px; border: 2px solid rgba(255,255,255,.55); background: transparent; color: var(--branco); font: inherit; font-size: .9em; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+    .btn-topo:hover, .btn-topo[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
 
-        /* --- HEADER PREMIUM --- */
-        header {
-            width: 100%;
-            padding: 1rem 2rem;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
+    /* ABAS */
+    .abas { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.4rem 0 1.2rem; }
+    .aba { min-height: 54px; padding: .6rem 1.2rem; border-radius: 999px; border: 3px solid var(--borda); background: var(--branco); font: inherit; font-weight: 900; color: var(--texto); cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
+    .aba:hover { border-color: var(--texto); }
+    .aba[aria-selected="true"] { background: var(--amarelo); border-color: var(--texto); }
 
-        .brand {
-            font-size: 1.1rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, var(--primary), #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-        }
+    .cartao { background: var(--branco); border: 3px solid var(--borda); border-radius: 20px; box-shadow: var(--sombra); padding: 1.4rem; }
+    .grade { display: grid; grid-template-columns: 1.35fr .9fr; gap: 1.3rem; align-items: start; }
+    .grade > * { min-width: 0; }
+    .lousa .original b { word-break: break-all; }
+    h2 { font-size: 1.3em; font-weight: 900; line-height: 1.2; margin-bottom: .5rem; }
+    .suave { color: var(--texto-suave); }
 
-        /* TOGGLE SWITCH NO HEADER */
-        .toggle-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .switch-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
+    /* QUADRO DO NÚMERO */
+    .lousa { background: var(--quadro); background-image: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.07), transparent 60%); border: 10px solid #9a6b3f; border-radius: 16px; color: var(--branco); padding: 1.3rem 1rem 1.1rem; text-align: center; }
+    .lousa .original { font-weight: 800; color: #d7e6df; font-size: .95em; }
+    .lousa .original b { color: var(--branco); font-size: 1.15em; }
+    .lousa .contexto { font-family: 'Kalam', cursive; color: var(--amarelo); font-size: 1.15em; min-height: 1.6em; margin-top: .1rem; }
+    .numero { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: .15rem; margin: 1rem 0 .4rem; font-weight: 900; }
+    .digito { min-width: 1.15em; padding: .1em .12em; font-size: 2.3em; line-height: 1.15; border-radius: 8px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18); transition: background .2s; }
+    .digito.inteiro { background: rgba(247,197,30,.22); border-color: rgba(247,197,30,.6); }
+    .virgula { font-size: 2.6em; line-height: 1; color: var(--amarelo); padding: 0 .02em; animation: pula .35s ease; text-shadow: 0 0 12px rgba(247,197,30,.6); }
+    @keyframes pula { 0% { transform: translateY(-14px) scale(1.3); } 100% { transform: none; } }
+    .vezes { font-size: 2.1em; margin: 0 .25em 0 .35em; color: #d7e6df; line-height: 1.2; }
+    .potencia { font-size: 2.1em; line-height: 1.2; }
+    .potencia sup { font-size: .62em; color: var(--amarelo); display: inline-block; min-width: 1.1em; }
+    .potencia sup.muda { animation: pula .35s ease; }
+    .status { margin-top: .7rem; display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .35rem 1rem; font-weight: 900; font-size: 1em; }
+    .status.ok { background: var(--verde-claro); color: var(--verde); }
+    .status.ainda { background: var(--amarelo-claro); color: var(--amarelo-escuro); }
 
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
-        }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: var(--bg-input);
-            transition: .3s;
-            border-radius: 34px;
-        }
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
-            border-radius: 50%;
-        }
-        input:checked + .slider { background-color: var(--success); }
-        input:checked + .slider:before { transform: translateX(20px); }
+    .mover { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; }
+    .btn-grande { min-height: 74px; border-radius: 16px; border: 3px solid var(--texto); box-shadow: 0 5px 0 var(--texto); background: var(--branco); font: inherit; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: .5rem; color: var(--texto); transition: transform .1s, box-shadow .1s; }
+    .btn-grande:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--texto); }
+    .btn-grande:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--texto); }
+    .btn-grande .seta { font-size: 1.5em; line-height: 1; }
+    .btn-grande small { font-weight: 800; font-size: .82em; }
+    .btn-grande.esq small { color: var(--verde); }
+    .btn-grande.dir small { color: var(--vermelho); }
 
-        /* --- STAGE --- */
-        .stage {
-            width: 100%;
-            max-width: 550px;
-            padding: 2rem 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            flex: 1;
-        }
+    .passos { margin-top: 1rem; background: var(--amarelo-claro); border: 3px dashed var(--amarelo-escuro); border-radius: 16px; padding: .9rem 1.1rem; }
+    .passos b { font-weight: 900; }
+    .passos ol { margin: .4rem 0 0 1.3rem; }
+    .contador { font-weight: 900; }
 
-        /* GHOST VALUE */
-        .ghost-badge {
-            align-self: center;
-            background: rgba(255,255,255,0.05);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
+    /* RÉGUA DE GRANDEZA */
+    .regua-box { margin-top: 1rem; }
+    .regua { position: relative; height: 70px; margin: .6rem .4rem 0; }
+    .regua .linha { position: absolute; left: 0; right: 0; top: 26px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #9fd3ff, #e7f1e6 50%, #ffd27a); border: 2px solid var(--texto); }
+    .regua .marca { position: absolute; top: 40px; transform: translateX(-50%); font-size: .75em; font-weight: 800; color: var(--texto-suave); white-space: nowrap; }
+    .regua .marca::before { content: ''; position: absolute; top: -10px; left: 50%; width: 2px; height: 8px; background: var(--texto); }
+    .regua .ponteiro { position: absolute; top: -2px; transform: translateX(-50%); transition: left .4s ease; display: flex; flex-direction: column; align-items: center; }
+    .regua .ponteiro span { background: var(--texto); color: var(--amarelo); font-weight: 900; font-size: .8em; padding: .05rem .5rem; border-radius: 999px; white-space: nowrap; }
+    .regua .ponteiro i { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid var(--texto); }
+    .regua-legenda { display: flex; justify-content: space-between; font-weight: 800; font-size: .85em; color: var(--texto-suave); }
 
-        /* --- DISPLAY CARD --- */
-        .card {
-            background: var(--bg-card);
-            border-radius: 1.5rem;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            position: relative;
-            border: 2px solid transparent;
-            box-shadow: var(--shadow-lg);
-            transition: all 0.3s ease;
-        }
+    /* PAINEL LATERAL */
+    .exemplos { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin: .6rem 0 1rem; }
+    .chip { min-height: 52px; border-radius: 12px; border: 3px solid var(--borda); background: var(--papel); font: inherit; font-weight: 800; font-size: .92em; cursor: pointer; text-align: left; padding: .4rem .7rem; color: var(--texto); line-height: 1.25; }
+    .chip:hover { border-color: var(--texto); }
+    .chip.ativo { background: var(--amarelo); border-color: var(--texto); }
+    label.rot { display: block; font-weight: 900; margin-bottom: .35rem; }
+    .linha-input { display: flex; gap: .5rem; }
+    input[type=text] { flex: 1; min-width: 0; min-height: 54px; padding: .6rem .8rem; font: inherit; font-weight: 800; color: var(--texto); background: var(--papel); border: 3px solid var(--borda); border-radius: 12px; }
+    input[type=text]:focus { outline: none; border-color: var(--amarelo-escuro); box-shadow: 0 0 0 4px var(--amarelo-claro); }
+    .btn-amarelo { min-height: 54px; padding: .6rem 1.1rem; border-radius: 12px; border: 3px solid var(--texto); box-shadow: 0 4px 0 var(--texto); background: var(--amarelo); font: inherit; font-weight: 900; cursor: pointer; color: var(--texto); }
+    .btn-amarelo:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--texto); }
+    .btn-branco { min-height: 50px; padding: .5rem 1rem; border-radius: 12px; border: 3px solid var(--texto); background: var(--branco); font: inherit; font-weight: 900; cursor: pointer; color: var(--texto); }
+    .erro-input { color: var(--vermelho); font-weight: 800; font-size: .9em; min-height: 1.4em; margin-top: .3rem; }
+    .dica-chave { font-size: .9em; color: var(--texto-suave); margin-top: .8rem; }
 
-        /* Bordas de Estado */
-        .status-ok { border-color: var(--success); box-shadow: 0 0 30px rgba(74, 222, 128, 0.1); }
-        .status-warn { border-color: var(--warning); }
+    /* DESAFIO */
+    .placar { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .placar div { background: var(--papel); border: 3px solid var(--borda); border-radius: 14px; padding: .4rem .9rem; font-weight: 900; }
+    .placar div span { color: var(--verde); }
+    .pergunta { font-size: 1.05em; font-weight: 800; }
+    .pergunta-num { font-size: 2.2em; font-weight: 900; margin: .3rem 0 .8rem; word-break: break-all; }
+    .resposta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: 1.4em; font-weight: 900; }
+    .resposta input { width: 6.5em; flex: none; text-align: center; font-size: 1em; }
+    .resposta input.exp-in { width: 3.6em; }
+    .resposta .x10 { white-space: nowrap; }
+    .feedback { margin-top: 1rem; border-radius: 14px; padding: .8rem 1rem; font-weight: 800; display: none; }
+    .feedback.certo { display: block; background: var(--verde-claro); color: var(--verde); border: 3px solid var(--verde); }
+    .feedback.errado { display: block; background: var(--vermelho-claro); color: var(--vermelho); border: 3px solid var(--vermelho); }
+    .feedback p + p { margin-top: .3rem; color: var(--texto); font-weight: 700; }
+    .acoes { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .nivel { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
 
-        /* Ícone de Escala */
-        .scale-icon {
-            font-size: 3.5rem;
-            display: block;
-            margin-bottom: 0.5rem;
-            animation: bounceIn 0.5s;
-        }
-        .scale-label {
-            display: block;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            letter-spacing: 1.5px;
-            margin-bottom: 2rem;
-        }
-        @keyframes bounceIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+    /* PROFESSOR */
+    .guia h3 { font-size: 1.1em; font-weight: 900; margin: 1.1rem 0 .3rem; }
+    .guia p, .guia li { color: var(--texto); }
+    .guia ul, .guia ol { margin-left: 1.3rem; }
+    .guia li { margin: .2rem 0; }
+    .etiqueta-bncc { display: inline-block; background: var(--azul-claro); color: var(--azul); border: 2px solid var(--azul); border-radius: 8px; font-weight: 900; padding: .05rem .5rem; margin: .1rem .2rem .1rem 0; font-size: .9em; }
+    .erro-comum { background: var(--vermelho-claro); border-left: 6px solid var(--vermelho); border-radius: 10px; padding: .6rem .9rem; margin: .5rem 0; }
 
-        /* Dica Flutuante */
-        .tip-box {
-            min-height: 1.5rem;
-            margin-bottom: 1rem;
-            font-style: italic;
-            font-size: 0.95rem;
-            transition: opacity 0.3s;
-        }
+    footer { margin-top: 2.5rem; background: var(--quadro-escuro); color: #d7e6df; border-top: 6px solid var(--amarelo); padding: 1.3rem 0; text-align: center; font-size: .95em; }
+    footer a { color: var(--amarelo); font-weight: 800; }
 
-        /* Math Display Big */
-        .math-display {
-            font-family: 'Courier New', monospace;
-            font-size: 2.5rem;
-            font-weight: 700;
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .exp-val { color: var(--primary); font-weight: 900; position: relative; }
-        
-        .anim-up { color: var(--success); animation: floatUp 0.4s ease-out; }
-        .anim-down { color: var(--danger); animation: floatDown 0.4s ease-out; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-        @keyframes floatUp { 0%{transform:translateY(0)} 50%{transform:translateY(-8px)} 100%{transform:translateY(0)} }
-        @keyframes floatDown { 0%{transform:translateY(0)} 50%{transform:translateY(8px)} 100%{transform:translateY(0)} }
-
-        /* Barra Termômetro */
-        .thermometer {
-            height: 4px;
-            background: #334155;
-            margin: 2rem auto 0;
-            width: 70%;
-            position: relative;
-            border-radius: 4px;
-        }
-        .marker {
-            position: absolute; top: -4px; left: 50%;
-            width: 12px; height: 12px;
-            background: white; border-radius: 50%;
-            transform: translateX(-50%);
-            transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 0 10px white;
-        }
-
-        /* --- CONTROLS --- */
-        .control-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .btn-action {
-            background: var(--bg-card);
-            border: 2px solid #334155;
-            padding: 1.2rem;
-            border-radius: 1rem;
-            color: var(--text-main);
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .btn-action:hover { border-color: var(--primary); transform: translateY(-2px); }
-        .btn-action:active { transform: translateY(0); }
-
-        .icon-lg { font-size: 1.8rem; margin-bottom: 5px; }
-        .txt-sm { font-size: 0.8rem; color: var(--text-muted); }
-        .txt-highlight { font-weight: bold; }
-
-        /* --- TEACHER PANEL --- */
-        .teacher-panel {
-            background: rgba(30, 41, 59, 0.6);
-            padding: 1.5rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-        }
-        .panel-title { font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 1px; }
-        
-        .input-wrapper { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
-        .input-num { background: var(--bg-body); border: 1px solid var(--bg-input); padding: 0.8rem; border-radius: 0.5rem; color: white; text-align: center; font-size: 1rem; width: 140px; }
-        .btn-go { background: var(--primary); color: var(--bg-body); border: none; padding: 0 1.5rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; }
-
-        .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-        .chip { background: var(--bg-input); border: none; padding: 6px 12px; border-radius: 20px; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
-        .chip:hover { background: var(--primary); color: var(--bg-body); }
-
-        /* Mobile Responsive */
-        @media (max-width: 480px) {
-            .math-display { font-size: 1.8rem; }
-            .scale-icon { font-size: 2.5rem; }
-        }
-    </style>
+    @media (max-width: 860px) { .grade { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .digito { font-size: 1.7em; } .virgula { font-size: 2em; } .vezes, .potencia { font-size: 1.6em; }
+      .exemplos { grid-template-columns: 1fr; }
+      .pergunta-num { font-size: 1.6em; }
+      .regua .marca:nth-child(odd) { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <a href="#" class="brand">@experimentajoao | Soluções em Ensino de Física</a>
-    
-    <div class="toggle-wrapper">
-        <span class="switch-label">Dicas Visuais</span>
-        <label class="switch">
-            <input type="checkbox" id="hintsToggle" checked onchange="updateUI()">
-            <span class="slider"></span>
-        </label>
+<header class="topo">
+  <div class="container topo-inner">
+    <div class="titulo-app">
+      <div class="icone" aria-hidden="true">×10ⁿ</div>
+      <div>
+        <h1>Mestre da <span>Notação Científica</span></h1>
+        <small>Experimenta João · Física e Matemática · 9º ano e Ensino Médio</small>
+      </div>
     </div>
+    <div class="topo-acoes">
+      <button class="btn-topo" id="btnTela" aria-pressed="false" title="Aumenta as letras para projetar na TV">📺 Tela grande</button>
+      <a class="btn-topo" href="https://experimentajoao.github.io/experimentajoao/catalogo.html">📚 Outros materiais</a>
+    </div>
+  </div>
 </header>
 
-<div class="stage">
-    <div class="ghost-badge">
-        Original: <span id="ghostVal" style="font-family: monospace; color: white;">---</span>
-    </div>
+<main class="container">
+  <div class="abas" role="tablist" aria-label="Partes do simulador">
+    <button class="aba" role="tab" id="aba-explorar" aria-controls="painel-explorar" aria-selected="true">🔍 Explorar</button>
+    <button class="aba" role="tab" id="aba-desafio" aria-controls="painel-desafio" aria-selected="false">🎯 Desafio</button>
+    <button class="aba" role="tab" id="aba-professor" aria-controls="painel-professor" aria-selected="false">🧑‍🏫 Para o professor</button>
+  </div>
 
-    <div class="card" id="mainCard">
-        <span id="scaleIcon" class="scale-icon">⚖️</span>
-        <span id="scaleLabel" class="scale-label">Escala Padrão</span>
-
-        <div class="tip-box" id="feedbackArea">Ajuste a vírgula...</div>
-
-        <div class="math-display">
-            <span id="coeff">---</span>
-            <span style="color: #64748b;">× 10</span>
-            <sup id="exp" class="exp-val">0</sup>
+  <!-- EXPLORAR -->
+  <section id="painel-explorar" role="tabpanel" aria-labelledby="aba-explorar">
+    <div class="grade">
+      <div>
+        <div class="lousa">
+          <div class="original">Número de partida: <b id="original">—</b></div>
+          <div class="contexto" id="contexto"></div>
+          <div class="numero" id="numero" aria-hidden="true"></div>
+          <div class="sr" id="numeroLeitura" aria-live="polite"></div>
+          <div class="status ainda" id="status">—</div>
         </div>
 
-        <div class="thermometer">
-            <div class="marker" id="marker"></div>
+        <div class="mover">
+          <button class="btn-grande esq" id="btnEsq" aria-label="Andar a vírgula uma casa para a esquerda. O expoente sobe 1.">
+            <span class="seta" aria-hidden="true">⬅ ,</span>
+            Vírgula para a esquerda
+            <small>expoente sobe +1</small>
+          </button>
+          <button class="btn-grande dir" id="btnDir" aria-label="Andar a vírgula uma casa para a direita. O expoente desce 1.">
+            <span class="seta" aria-hidden="true">, ➡</span>
+            Vírgula para a direita
+            <small>expoente desce −1</small>
+          </button>
         </div>
-    </div>
 
-    <div class="control-grid">
-        <button class="btn-action" onclick="shift(-1)">
-            <span class="icon-lg">⬅</span>
-            <span class="txt-sm">Vírgula Esquerda</span>
-            <span class="txt-sm txt-highlight" style="color: var(--success);">Expoente Sobe (+1)</span>
-        </button>
+        <div class="passos" id="passos" aria-live="polite"></div>
 
-        <button class="btn-action" onclick="shift(1)">
-            <span class="icon-lg">➡</span>
-            <span class="txt-sm">Vírgula Direita</span>
-            <span class="txt-sm txt-highlight" style="color: var(--danger);">Expoente Desce (-1)</span>
-        </button>
-    </div>
-</div>
+        <div class="cartao regua-box">
+          <h2>Qual o tamanho desse número?</h2>
+          <p class="suave">Mover a vírgula só muda a forma de escrever. O número continua o mesmo, por isso o ponteiro não sai do lugar.</p>
+          <div class="regua" id="regua" aria-hidden="true">
+            <div class="linha"></div>
+            <div class="ponteiro" id="ponteiro"><span id="ponteiroTxt">10⁰</span><i></i></div>
+          </div>
+          <div class="regua-legenda"><span>⬅ muito pequeno</span><span>muito grande ➡</span></div>
+        </div>
+      </div>
 
-<div class="teacher-panel">
-    <div class="panel-title">Painel de Controle</div>
-    
-    <div class="input-wrapper">
-        <input type="number" id="customInput" class="input-num" placeholder="Digite número..." value="125000">
-        <button class="btn-go" onclick="loadManual()">Carregar</button>
-    </div>
+      <aside class="cartao">
+        <h2>Exemplos da vida real</h2>
+        <p class="suave">Toque em um exemplo para trazer o número para o quadro.</p>
+        <div class="exemplos" id="exemplos"></div>
 
-    <div class="presets">
-        <button class="chip" onclick="loadNum(300000)">⚡ Luz</button>
-        <button class="chip" onclick="loadNum(0.000005)">🩸 Célula</button>
-        <button class="chip" onclick="loadNum(602000000000000000000000)">🧪 Mol</button>
-        <button class="chip" onclick="loadNum(0.0000000001)">⚛️ Angstrom</button>
-        <button class="chip" onclick="randomChallenge()" style="color: var(--warning);">🎲 Desafio</button>
+        <label class="rot" for="entrada">Ou digite um número</label>
+        <div class="linha-input">
+          <input type="text" id="entrada" inputmode="decimal" autocomplete="off" placeholder="Ex.: 45.000.000 ou 0,0032">
+          <button class="btn-amarelo" id="btnCarregar">Usar</button>
+        </div>
+        <div class="erro-input" id="erroEntrada" role="alert"></div>
+
+        <div class="acoes">
+          <button class="btn-branco" id="btnResolver">✨ Mostrar a resposta</button>
+          <button class="btn-branco" id="btnVoltar">↺ Voltar ao início</button>
+        </div>
+        <p class="dica-chave">Dica: no computador, as setas ⬅ e ➡ do teclado também andam a vírgula.</p>
+      </aside>
     </div>
-</div>
+  </section>
+
+  <!-- DESAFIO -->
+  <section id="painel-desafio" role="tabpanel" aria-labelledby="aba-desafio" hidden>
+    <div class="grade">
+      <div class="cartao">
+        <div class="placar">
+          <div>Questão <span id="dQuestao">1</span> de 10</div>
+          <div>Acertos: <span id="dAcertos">0</span></div>
+        </div>
+        <div id="dJogo">
+          <p class="pergunta">Escreva em notação científica:</p>
+          <div class="pergunta-num" id="dNumero">—</div>
+          <div class="pergunta suave" id="dContexto"></div>
+          <div class="resposta">
+            <label class="sr" for="dCoef">Número entre 1 e 10</label>
+            <input type="text" id="dCoef" inputmode="decimal" autocomplete="off" placeholder="?">
+            <span class="x10">× 10</span>
+            <label class="sr" for="dExp">Expoente</label>
+            <sup><input type="text" id="dExp" class="exp-in" inputmode="numeric" autocomplete="off" placeholder="?"></sup>
+          </div>
+          <div class="acoes">
+            <button class="btn-amarelo" id="dConferir">Conferir</button>
+            <button class="btn-branco" id="dVer" hidden>👀 Ver no quadro</button>
+            <button class="btn-branco" id="dProxima" hidden>Próxima ➡</button>
+          </div>
+          <div class="feedback" id="dFeedback" role="status"></div>
+        </div>
+        <div id="dFim" hidden>
+          <h2 id="dFimTitulo"></h2>
+          <p id="dFimTexto"></p>
+          <div class="acoes"><button class="btn-amarelo" id="dRecomecar">Jogar de novo</button></div>
+        </div>
+      </div>
+      <aside class="cartao">
+        <h2>Nível do desafio</h2>
+        <div class="nivel" id="dNiveis">
+          <button class="chip ativo" data-nivel="1">🌱 Fácil<br><small>números grandes</small></button>
+          <button class="chip" data-nivel="2">🌿 Médio<br><small>pequenos e grandes</small></button>
+          <button class="chip" data-nivel="3">🌳 Difícil<br><small>com vírgula no meio</small></button>
+        </div>
+        <h2>Como resolver</h2>
+        <ol class="guia" style="margin-left:1.3rem">
+          <li>Ande com a vírgula até sobrar <b>um só algarismo</b> (diferente de zero) antes dela.</li>
+          <li>Conte quantas casas ela andou.</li>
+          <li>Andou para a <b>esquerda</b>? O expoente é <b>positivo</b>. Para a <b>direita</b>? <b>Negativo</b>.</li>
+        </ol>
+        <p class="dica-chave">Pode escrever o número com vírgula, por exemplo 4,5.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROFESSOR -->
+  <section id="painel-professor" role="tabpanel" aria-labelledby="aba-professor" hidden>
+    <div class="cartao guia">
+      <h2>Guia rápido para a aula</h2>
+      <p>Este simulador mostra que escrever em notação científica é só <b>andar com a vírgula e compensar no expoente</b>. O número não muda de tamanho, e a régua deixa isso visível.</p>
+
+      <h3>Habilidades da BNCC</h3>
+      <p><span class="etiqueta-bncc">EF09MA04</span> problemas com números reais, inclusive em notação científica. <span class="etiqueta-bncc">EM13CNT</span> leitura de grandezas muito grandes e muito pequenas nas Ciências da Natureza.</p>
+
+      <h3>Sugestão de aula (cerca de 40 minutos)</h3>
+      <ol>
+        <li><b>Problematização (5 min):</b> projete o exemplo "Luz" e pergunte como escrever esse número sem tantos zeros.</li>
+        <li><b>Exploração guiada (15 min):</b> na aba Explorar, os alunos andam a vírgula e anotam no caderno quantas casas andaram e o expoente que apareceu. Use "Tela grande" no projetor.</li>
+        <li><b>Regra construída pela turma (5 min):</b> peça para a turma escrever a regra com as próprias palavras antes de mostrar o quadro "Como resolver".</li>
+        <li><b>Desafio (15 min):</b> em duplas, 10 questões. Quem terminar sobe de nível.</li>
+      </ol>
+
+      <h3>Erros mais comuns (e o que o simulador mostra)</h3>
+      <div class="erro-comum"><b>Trocar o sinal do expoente.</b> O aluno anda para a direita e coloca expoente positivo. Os botões mostram em verde e vermelho se o expoente sobe ou desce.</div>
+      <div class="erro-comum"><b>Achar que 45 × 10⁶ já está pronto.</b> Está certo como número, mas não está na forma padrão. O selo do quadro só fica verde quando sobra um algarismo antes da vírgula.</div>
+      <div class="erro-comum"><b>Pensar que o número ficou menor.</b> A régua de tamanho mostra que o ponteiro não se mexe quando a vírgula anda.</div>
+      <div class="erro-comum"><b>Contar zeros em vez de casas.</b> Em 0,0032 há 3 zeros, mas a vírgula anda 3 casas até o 3. Em 4.500 há 2 zeros, mas a vírgula anda 3 casas. O quadro "Passo a passo" conta as casas para o aluno.</div>
+
+      <h3>Perguntas para discutir</h3>
+      <ul>
+        <li>Por que o expoente fica negativo para números menores que 1?</li>
+        <li>O que é maior: 3 × 10⁻⁵ ou 2 × 10⁻⁴? Use a régua para conferir.</li>
+        <li>Em qual situação da Física você precisaria de 10²⁴?</li>
+      </ul>
+      <p class="dica-chave">Funciona no celular e no computador, sem login. Depois de aberto, funciona mesmo se a internet cair.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Feito por <a href="https://experimentajoao.github.io/experimentajoao/">Prof. João Victor · Experimenta João</a>. Material gratuito para professores.
+  </div>
+</footer>
 
 <script>
-    // ESTADO
-    let state = { coeff: 0, exp: 0, original: 0 };
+(function () {
+  "use strict";
 
-    window.onload = () => loadNum(125000);
-    document.addEventListener('keydown', (e) => {
-        if(e.key === "ArrowLeft") shift(-1);
-        if(e.key === "ArrowRight") shift(1);
+  // ===== NÚMEROS GUARDADOS COMO TEXTO (sem erro de arredondamento) =====
+  // valor = digitos × 10^pot, com digitos sem zeros no fim
+  function normalizar(digitos, pot) {
+    digitos = digitos.replace(/^0+/, "");
+    if (!digitos) return { d: "0", p: 0 };
+    while (digitos.length > 1 && digitos.endsWith("0")) { digitos = digitos.slice(0, -1); pot++; }
+    return { d: digitos, p: pot };
+  }
+
+  // Lê o número do jeito brasileiro: 45.000.000 / 0,0032 / 6,02e23 / 1,5 × 10^8
+  function lerNumero(txt) {
+    if (!txt) return null;
+    var s = String(txt).trim().replace(/\s+/g, "").replace(/×|x|\*/gi, "x");
+    var expExtra = 0;
+    var m = s.match(/^(.*?)(?:x10\^?([+-−]?\d+)|e([+-−]?\d+))$/i);
+    if (m) { s = m[1]; expExtra = parseInt((m[2] || m[3]).replace("−", "-"), 10); }
+    var neg = false;
+    if (/^[-−]/.test(s)) { neg = true; s = s.slice(1); }
+    if (s.indexOf(",") >= 0) { s = s.replace(/\./g, "").replace(",", "."); }
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) { s = s.replace(/\./g, ""); }
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    var partes = s.split(".");
+    var inteiro = partes[0] || "", frac = partes[1] || "";
+    var r = normalizar(inteiro + frac, -frac.length + expExtra);
+    if (r.d.length > 15) return "longo";
+    if (r.d === "0") return "zero";
+    r.neg = neg;
+    return r;
+  }
+
+  // Escreve digitos × 10^s como texto com vírgula
+  function textoCoef(d, s) {
+    if (s >= 0) return d + "0".repeat(s);
+    var pos = d.length + s;
+    if (pos > 0) return d.slice(0, pos) + "," + d.slice(pos);
+    return "0," + "0".repeat(-pos) + d;
+  }
+  function comPontos(inteiro) { return inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function textoBonito(n) { // número por extenso, como aparece em livros
+    var t = textoCoef(n.d, n.p);
+    var partes = t.split(",");
+    return (n.neg ? "−" : "") + comPontos(partes[0]) + (partes[1] ? "," + partes[1] : "");
+  }
+  function ordem(n) { return n.d.length + n.p - 1; }
+  function coefPadrao(n) { return textoCoef(n.d, -(n.d.length - 1)); }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function sobrescrito(k) { return String(k).split("").map(function (c) { return SUP[c] || c; }).join(""); }
+
+  // ===== EXEMPLOS =====
+  var EXEMPLOS = [
+    { nome: "⚡ Velocidade da luz", valor: "300000000", ctx: "metros por segundo (m/s)" },
+    { nome: "🌍 Distância Terra–Sol", valor: "150000000000", ctx: "metros (m)" },
+    { nome: "🧪 1 mol", valor: "602000000000000000000000", ctx: "partículas em 1 mol" },
+    { nome: "🩸 Glóbulo vermelho", valor: "0,0000075", ctx: "metros de diâmetro" },
+    { nome: "⚛️ Átomo de hidrogênio", valor: "0,0000000001", ctx: "metros de diâmetro (aprox.)" },
+    { nome: "🔋 Carga do elétron", valor: "0,00000000000000000016", ctx: "coulombs (C)" },
+    { nome: "👥 População do Brasil", valor: "203000000", ctx: "pessoas (Censo 2022, aprox.)" },
+    { nome: "🦠 Bactéria", valor: "0,000002", ctx: "metros de comprimento (aprox.)" }
+  ];
+
+  // ===== ESTADO =====
+  var num = null, exp = 0, ctx = "", passos = [], timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function carregar(n, contexto) {
+    if (timer) { clearInterval(timer); timer = null; }
+    num = n; exp = 0; ctx = contexto || ""; passos = [];
+    $("erroEntrada").textContent = "";
+    desenhar(0);
+  }
+
+  function andar(dir) { // dir -1 = vírgula para a esquerda
+    if (!num) return;
+    var s = num.p - exp;
+    var proximo = dir < 0 ? exp + 1 : exp - 1;
+    var sNovo = num.p - proximo;
+    var casasInteiras = num.d.length + sNovo;
+    if (casasInteiras < -25 || casasInteiras > 40) return; // evita números gigantes na tela
+    exp = proximo;
+    passos.push(dir);
+    desenhar(dir);
+  }
+
+  function desenhar(ultimo) {
+    var s = num.p - exp;
+    var coef = textoCoef(num.d, s);
+    var partes = coef.split(",");
+    var html = "";
+    if (num.neg) html += '<span class="digito">−</span>';
+    for (var i = 0; i < partes[0].length; i++) html += '<span class="digito inteiro">' + partes[0][i] + "</span>";
+    if (partes[1] !== undefined) {
+      html += '<span class="virgula">,</span>';
+      for (var j = 0; j < partes[1].length; j++) html += '<span class="digito">' + partes[1][j] + "</span>";
+    }
+    html += '<span class="vezes">×</span><span class="potencia">10<sup class="' + (ultimo ? "muda" : "") + '">' + exp + "</sup></span>";
+    $("numero").innerHTML = html;
+    $("original").textContent = textoBonito(num);
+    $("contexto").textContent = ctx;
+
+    var padrao = partes[0].length === 1 && partes[0] !== "0";
+    var st = $("status");
+    if (padrao) { st.className = "status ok"; st.textContent = "✅ Pronto! Está em notação científica."; }
+    else if (partes[0] === "0") { st.className = "status ainda"; st.textContent = "Número menor que 1: ande a vírgula para a DIREITA ➡"; }
+    else { st.className = "status ainda"; st.textContent = "Ainda tem " + partes[0].length + " algarismos antes da vírgula: ande para a ESQUERDA ⬅"; }
+    $("numeroLeitura").textContent = (num.neg ? "menos " : "") + coef + " vezes dez elevado a " + exp + (padrao ? ". Pronto, está em notação científica." : "");
+
+    // passo a passo
+    var esq = passos.filter(function (p) { return p < 0; }).length;
+    var dir = passos.length - esq;
+    var saldo = esq - dir;
+    var txt = "<b>Passo a passo:</b> ";
+    if (!passos.length) txt += "toque nos botões para andar com a vírgula. Cada casa que ela anda muda o expoente em 1.";
+    else {
+      txt += 'a vírgula andou <span class="contador">' + Math.abs(saldo) + (Math.abs(saldo) === 1 ? " casa" : " casas") + "</span>";
+      txt += saldo > 0 ? " para a esquerda, então o expoente ficou <b>+" + saldo + "</b>." : saldo < 0 ? " para a direita, então o expoente ficou <b>" + saldo + "</b>." : " no total (voltou ao lugar), expoente <b>0</b>.";
+      if (padrao) txt += "<ol><li>" + textoBonito(num) + " = " + (num.neg ? "−" : "") + coef + " × 10" + sobrescrito(exp) + "</li><li>Conferindo: " + coef + " está entre 1 e 10 ✅</li></ol>";
+    }
+    $("passos").innerHTML = txt;
+
+    // régua: de 10^-20 até 10^25
+    var o = ordem(num), min = -20, max = 25;
+    var pct = Math.max(0, Math.min(100, (o - min) / (max - min) * 100));
+    $("ponteiro").style.left = pct + "%";
+    $("ponteiroTxt").textContent = "≈ 10" + sobrescrito(o);
+  }
+
+  function montarRegua() {
+    var r = $("regua");
+    [-20, -15, -10, -5, 0, 5, 10, 15, 20, 25].forEach(function (k) {
+      var m = document.createElement("div");
+      m.className = "marca";
+      m.style.left = ((k + 20) / 45 * 100) + "%";
+      m.textContent = "10" + sobrescrito(k);
+      r.appendChild(m);
     });
+  }
 
-    // LÓGICA
-    function loadNum(val) {
-        state.original = parseFloat(val);
-        state.coeff = state.original;
-        state.exp = 0;
-        document.getElementById('customInput').value = val;
-        updateUI();
+  function montarExemplos() {
+    var box = $("exemplos");
+    EXEMPLOS.forEach(function (ex, i) {
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.textContent = ex.nome;
+      b.addEventListener("click", function () {
+        document.querySelectorAll("#exemplos .chip").forEach(function (c) { c.classList.remove("ativo"); });
+        b.classList.add("ativo");
+        carregar(lerNumero(ex.valor), ex.ctx);
+        $("entrada").value = "";
+      });
+      box.appendChild(b);
+      if (i === 0) b.classList.add("ativo");
+    });
+  }
+
+  function usarDigitado() {
+    var r = lerNumero($("entrada").value);
+    var err = $("erroEntrada");
+    if (r === null) { err.textContent = "Não entendi esse número. Tente assim: 45.000.000 ou 0,0032"; return; }
+    if (r === "zero") { err.textContent = "Zero não tem notação científica. Tente outro número."; return; }
+    if (r === "longo") { err.textContent = "Use no máximo 15 algarismos diferentes de zero."; return; }
+    document.querySelectorAll("#exemplos .chip").forEach(function (c) { c.classList.remove("ativo"); });
+    carregar(r, "número digitado");
+  }
+
+  function resolver() {
+    if (!num) return;
+    var alvo = ordem(num);
+    if (timer) clearInterval(timer);
+    timer = setInterval(function () {
+      if (exp === alvo) { clearInterval(timer); timer = null; return; }
+      andar(exp < alvo ? -1 : 1);
+    }, 380);
+  }
+
+  // ===== DESAFIO =====
+  var nivel = 1, questao = 1, acertos = 0, atual = null, respondida = false;
+  var CONTEXTOS = ["", "", "", "Distância em metros", "Massa em quilogramas", "Tempo em segundos", "Tamanho em metros"];
+  function sortear() {
+    var sig = 1 + Math.floor(Math.random() * (nivel === 1 ? 2 : 3));
+    var d = String(1 + Math.floor(Math.random() * 9));
+    for (var i = 1; i < sig; i++) d += String(Math.floor(Math.random() * 10));
+    var o;
+    if (nivel === 1) o = 3 + Math.floor(Math.random() * 8);
+    else if (nivel === 2) o = Math.random() < .5 ? 3 + Math.floor(Math.random() * 8) : -(1 + Math.floor(Math.random() * 7));
+    else o = Math.floor(Math.random() * 14) - 6;
+    var n = normalizar(d, o - (d.length - 1));
+    return n;
+  }
+  function novaQuestao() {
+    atual = sortear(); respondida = false;
+    $("dNumero").textContent = textoBonito(atual);
+    $("dContexto").textContent = CONTEXTOS[Math.floor(Math.random() * CONTEXTOS.length)];
+    $("dCoef").value = ""; $("dExp").value = "";
+    $("dFeedback").className = "feedback"; $("dFeedback").innerHTML = "";
+    $("dQuestao").textContent = questao; $("dAcertos").textContent = acertos;
+    $("dConferir").hidden = false; $("dProxima").hidden = true; $("dVer").hidden = true;
+    $("dCoef").focus();
+  }
+  function conferir() {
+    if (respondida) return;
+    var c = lerNumero($("dCoef").value);
+    var e = parseInt(($("dExp").value || "").replace("−", "-").replace("+", ""), 10);
+    var fb = $("dFeedback");
+    if (!c || typeof c === "string" || isNaN(e)) { fb.className = "feedback errado"; fb.innerHTML = "<p>Preencha os dois espaços: o número e o expoente.</p>"; return; }
+    respondida = true;
+    var certoC = coefPadrao(atual), certoE = ordem(atual);
+    var valorIgual = c.d === atual.d && (c.p + e) === atual.p;
+    var formaPadrao = c.d.length + c.p === 1;
+    var casas = Math.abs(certoE);
+    var explic = "A vírgula anda " + casas + (casas === 1 ? " casa" : " casas") + (certoE >= 0 ? " para a esquerda, então o expoente é +" + certoE : " para a direita, então o expoente é " + certoE) + ".";
+    if (valorIgual && formaPadrao) {
+      acertos++;
+      fb.className = "feedback certo";
+      fb.innerHTML = "<p>✅ Certinho! " + textoBonito(atual) + " = " + certoC + " × 10" + sobrescrito(certoE) + "</p><p>" + explic + "</p>";
+    } else if (valorIgual) {
+      fb.className = "feedback errado";
+      fb.innerHTML = "<p>Quase! O valor está certo, mas ainda não está na forma padrão: antes da vírgula deve ficar um só algarismo.</p><p>Resposta: " + certoC + " × 10" + sobrescrito(certoE) + ". " + explic + "</p>";
+    } else {
+      fb.className = "feedback errado";
+      var dica = (c.d === atual.d && e === -certoE) ? " Atenção ao sinal do expoente!" : "";
+      fb.innerHTML = "<p>Ainda não." + dica + "</p><p>Resposta: " + certoC + " × 10" + sobrescrito(certoE) + ". " + explic + "</p>";
     }
+    $("dAcertos").textContent = acertos;
+    $("dConferir").hidden = true; $("dProxima").hidden = false; $("dVer").hidden = false;
+    $("dProxima").textContent = questao >= 10 ? "Ver resultado" : "Próxima ➡";
+    $("dProxima").focus();
+  }
+  function proxima() {
+    if (questao >= 10) { fim(); return; }
+    questao++; novaQuestao();
+  }
+  function fim() {
+    $("dJogo").hidden = true; $("dFim").hidden = false;
+    var t = acertos >= 9 ? "🏆 Mestre da Notação!" : acertos >= 6 ? "👏 Muito bem!" : "💪 Bom começo!";
+    $("dFimTitulo").textContent = t + " Você acertou " + acertos + " de 10.";
+    $("dFimTexto").textContent = acertos >= 8 && nivel < 3 ? "Que tal subir de nível?" : acertos < 6 ? "Volte na aba Explorar, ande a vírgula com calma e tente de novo." : "Continue praticando para ficar craque.";
+  }
+  function recomecar() {
+    questao = 1; acertos = 0;
+    $("dJogo").hidden = false; $("dFim").hidden = true;
+    novaQuestao();
+  }
 
-    function loadManual() {
-        const val = document.getElementById('customInput').value;
-        if(val) loadNum(val);
-    }
+  // ===== ABAS =====
+  function abrirAba(nome) {
+    ["explorar", "desafio", "professor"].forEach(function (a) {
+      var ativa = a === nome;
+      $("aba-" + a).setAttribute("aria-selected", ativa ? "true" : "false");
+      $("painel-" + a).hidden = !ativa;
+    });
+    if (nome === "desafio" && !atual) novaQuestao();
+  }
 
-    function shift(dir) {
-        if (dir === -1) { state.coeff /= 10; state.exp += 1; }
-        else { state.coeff *= 10; state.exp -= 1; }
-        state.coeff = parseFloat(state.coeff.toPrecision(10)); // Limpa lixo binário
-        updateUI(dir);
-    }
+  // ===== LIGAÇÕES =====
+  document.querySelectorAll(".aba").forEach(function (b) {
+    b.addEventListener("click", function () { abrirAba(b.id.replace("aba-", "")); });
+  });
+  $("btnEsq").addEventListener("click", function () { andar(-1); });
+  $("btnDir").addEventListener("click", function () { andar(1); });
+  $("btnCarregar").addEventListener("click", usarDigitado);
+  $("entrada").addEventListener("keydown", function (e) { if (e.key === "Enter") usarDigitado(); });
+  $("btnResolver").addEventListener("click", resolver);
+  $("btnVoltar").addEventListener("click", function () { exp = 0; passos = []; desenhar(0); });
+  document.addEventListener("keydown", function (e) {
+    if ($("painel-explorar").hidden || /INPUT/.test(document.activeElement.tagName)) return;
+    if (e.key === "ArrowLeft") andar(-1);
+    if (e.key === "ArrowRight") andar(1);
+  });
+  $("dConferir").addEventListener("click", conferir);
+  $("dExp").addEventListener("keydown", function (e) { if (e.key === "Enter") conferir(); });
+  $("dCoef").addEventListener("keydown", function (e) { if (e.key === "Enter") $("dExp").focus(); });
+  $("dProxima").addEventListener("click", proxima);
+  $("dRecomecar").addEventListener("click", recomecar);
+  $("dVer").addEventListener("click", function () {
+    abrirAba("explorar");
+    document.querySelectorAll("#exemplos .chip").forEach(function (c) { c.classList.remove("ativo"); });
+    carregar(atual, "número do desafio");
+    resolver();
+  });
+  $("dNiveis").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-nivel]"); if (!b) return;
+    nivel = +b.dataset.nivel;
+    document.querySelectorAll("#dNiveis .chip").forEach(function (c) { c.classList.toggle("ativo", c === b); });
+    recomecar();
+  });
+  $("btnTela").addEventListener("click", function () {
+    var on = document.body.classList.toggle("tela-grande");
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 
-    function updateUI(lastDir = 0) {
-        // 1. Atualiza Textos
-        document.getElementById('ghostVal').innerText = state.original.toLocaleString('pt-BR');
-        
-        const coeffEl = document.getElementById('coeff');
-        const expEl = document.getElementById('exp');
-        
-        coeffEl.innerText = state.coeff.toLocaleString('pt-BR', { maximumFractionDigits: 10 });
-        expEl.innerText = state.exp;
-
-        // 2. Animação do Expoente
-        expEl.className = 'exp-val'; 
-        void expEl.offsetWidth; 
-        if(lastDir === -1) expEl.classList.add('anim-up');
-        if(lastDir === 1) expEl.classList.add('anim-down');
-
-        // 3. Validação e Feedback
-        const abs = Math.abs(state.coeff);
-        const isValid = abs >= 1 && abs < 10;
-        const showHints = document.getElementById('hintsToggle').checked;
-        const card = document.getElementById('mainCard');
-        const feedback = document.getElementById('feedbackArea');
-        const marker = document.getElementById('marker');
-
-        let msg = "";
-        let color = "";
-
-        // Lógica de "Acerto/Erro"
-        if (isValid) {
-            card.className = 'card status-ok';
-            msg = "✨ Perfeito! Notação Padrão.";
-            color = "var(--success)";
-            marker.style.left = "50%";
-        } else {
-            card.className = 'card status-warn';
-            if (abs >= 10) {
-                msg = "Número grande (>10). Mova p/ ESQUERDA.";
-                color = "var(--warning)";
-                marker.style.left = "85%";
-            } else if (abs < 1 && abs !== 0) {
-                msg = "Número pequeno (<1). Mova p/ DIREITA.";
-                color = "var(--warning)";
-                marker.style.left = "15%";
-            } else {
-                msg = "Zero é zero.";
-                marker.style.left = "50%";
-            }
-        }
-
-        // Exibir ou Ocultar Dicas
-        if (showHints) {
-            feedback.innerText = msg;
-            feedback.style.color = color;
-            feedback.style.opacity = '1';
-        } else {
-            feedback.style.opacity = '0'; // Mantém o layout fixo
-        }
-
-        updateIcons(state.exp);
-    }
-
-    function updateIcons(exp) {
-        const iconEl = document.getElementById('scaleIcon');
-        const labelEl = document.getElementById('scaleLabel');
-        
-        // Reset animação
-        iconEl.style.animation = 'none';
-        void iconEl.offsetWidth;
-        iconEl.style.animation = 'bounceIn 0.5s';
-
-        let data = { i: "⚖️", l: "Escala Padrão" };
-        if (exp <= -10) data = { i: "⚛️", l: "Subatômico" };
-        else if (exp <= -6) data = { i: "🧬", l: "Microscópico" };
-        else if (exp <= -3) data = { i: "🐜", l: "Milimétrico" };
-        else if (exp >= 9) data = { i: "🌌", l: "Galáctico" };
-        else if (exp >= 6) data = { i: "🌍", l: "Planetário" };
-        else if (exp >= 3) data = { i: "🏔️", l: "Geográfico" };
-        else if (exp > 0) data = { i: "🏗️", l: "Urbano" };
-
-        iconEl.innerText = data.i;
-        labelEl.innerText = data.l;
-    }
-
-    function randomChallenge() {
-        const isBig = Math.random() > 0.5;
-        let n = isBig ? Math.floor(Math.random()*1000000)+100 : parseFloat((Math.random()*0.1).toFixed(6));
-        loadNum(n);
-        const fb = document.getElementById('feedbackArea');
-        fb.innerText = "❓ Desafio Surpresa!";
-        fb.style.color = "var(--text-main)";
-        fb.style.opacity = "1";
-    }
+  montarRegua();
+  montarExemplos();
+  carregar(lerNumero(EXEMPLOS[0].valor), EXEMPLOS[0].ctx);
+})();
 </script>
-
 </body>
 </html>
